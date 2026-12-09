@@ -14,11 +14,11 @@ def solve(data):
         for y in range(1, r + 1):
             row = data[p]; p += 1
             base = y * stride + 1
-            board[base:base + c] = row.encode()
-            x = row.find('S')
+            board[base:base + c] = row
+            x = row.find(b'S')
             if x >= 0:
                 start = base + x
-            x = row.find('E')
+            x = row.find(b'E')
             if x >= 0:
                 end = base + x
         queue = [start]
@@ -47,15 +47,17 @@ def solve(data):
 
 
 def main():
-    inputs = os.listdir('/input')
+    input_dir = '/input' if os.path.isdir('/input') else os.path.join(os.getcwd(), 'input')
+    output_dir = '/output' if os.path.isdir('/output') else os.path.join(os.getcwd(), 'output')
+    inputs = os.listdir(input_dir)
     if not inputs:
         return
     name = inputs[0]
-    with open('/input/' + name, 'rb') as f:
+    with open(input_dir + '/' + name, 'rb') as f:
         data = f.read().splitlines()
     answers = solve(data)
-    os.makedirs('/output', exist_ok=True)
-    with open('/output/' + name.rsplit('.', 1)[0] + '.out', 'w') as f:
+    os.makedirs(output_dir, exist_ok=True)
+    with open(output_dir + '/' + name.rsplit('.', 1)[0] + '.out', 'w') as f:
         f.write('\n'.join(answers))
 
 
